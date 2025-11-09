@@ -1,54 +1,43 @@
-# Teamwork preference predictor (Streamlit app)
+# Teamwork preference predictor
 
-This repository contains a Streamlit app (`ml.py`) that collects user inputs and predicts whether a user prefers working solo or in groups using a small ML pipeline.
+A Streamlit app that predicts whether a user prefers working solo or in groups based on personality inputs.
 
 ## Quick local run
-1. Create and activate a virtualenv (Windows PowerShell):
 
 ```powershell
+# Create and activate virtualenv
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+
+# Install dependencies
 python -m pip install -r requirements.txt
-```
 
-2. Run the app:
-
-```powershell
+# Run app
 streamlit run ml.py
 ```
 
-Open the URL printed by Streamlit (usually http://localhost:8501).
+## Deploy to Streamlit Cloud
 
-## Deploying to Streamlit Community Cloud (recommended)
-1. Create a GitHub repository and push this project (all files including `ml.py`, `requirements.txt`, `README.md`).
-2. Go to https://share.streamlit.io and sign in with GitHub.
-3. Click "New app", choose your repository, branch and the path to `ml.py`.
-4. Deploy. Streamlit Cloud will install packages from `requirements.txt` and launch the app.
+1. Create a GitHub repository
+   - Go to github.com and create a new repository
+   - Copy the repository URL (ends in .git)
 
-Notes:
-- If your repo uses a different filename or needs extra environment variables, set them in the Streamlit app settings.
-
-## Deploying with Docker (alternative)
-Build and run locally:
-
+2. Push this project to GitHub:
 ```powershell
-docker build -t teamwork-predictor:latest .
-docker run -p 8501:8501 teamwork-predictor:latest
+# In your app folder
+git init
+git add --all
+git commit -m "Initial commit: Streamlit app"
+git branch -M main
+git remote add origin YOUR_REPO_URL
+git push -u origin main
 ```
 
-Or push the image to a container registry and deploy to Cloud Run / Azure Container Instances / AWS ECS.
+3. Deploy on Streamlit Cloud
+   - Go to https://share.streamlit.io
+   - Sign in with GitHub
+   - Click "New app"
+   - Select your repository, branch (main), and file path (ml.py)
+   - Click Deploy
 
-## Optional: Deploy to other PaaS
-- Heroku (legacy): use the `Procfile` and ensure `requirements.txt` is present. Note Heroku may require additional setup.
-
-## Files added for deployment
-- `requirements.txt` — Python dependencies
-- `Dockerfile` — optional containerization
-- `Procfile` — for Heroku-like platforms
-- `.gitignore` — ignore local/virtualenv files
-- `README.md` — this guide
-
-If you want, I can:
-- Create a Git repo locally and show the exact git commands to push to GitHub.
-- Build and test the Docker image here (if Docker is available on your machine).
-- Generate a GitHub Actions workflow to auto-deploy to Streamlit or a cloud provider when pushing to `main`.
+The app will be live at share.streamlit.io/your-username/your-repo-name
